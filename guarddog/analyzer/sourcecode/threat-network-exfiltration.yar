@@ -1,4 +1,4 @@
-rule threat_network_outbound
+rule threat_network_exfiltration
 {
     meta:
         author = "GuardDog Team, Datadog"
@@ -10,6 +10,7 @@ rule threat_network_outbound
         sophistication = "medium"
 
         max_hits = 5
+        path_include = "*.py,*.pyx,*.pyi,*.js,*.ts,*.jsx,*.tsx,*.mjs,*.cjs,*.go,*.rb,*.gemspec"
     strings:
         // Webhook/tunneling services
         $webhook1 = "webhook.site" nocase
@@ -45,6 +46,10 @@ rule threat_network_outbound
         // Direct IP addresses in URLs
         $ip = /https?:\/\/\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/
 
+        // Loopback / private ranges that are not exfiltration targets
+        $ip_internal = /https?:\/\/(127\.\d{1,3}\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2[0-9]|3[01])\.\d{1,3}\.\d{1,3}|169\.254\.\d{1,3}\.\d{1,3}|0\.0\.0\.0)/
+
     condition:
-        any of them
+        any of ($webhook*, $tunnel*, $paste*, $comm*, $tld*) or
+        ($ip and not $ip_internal)
 }

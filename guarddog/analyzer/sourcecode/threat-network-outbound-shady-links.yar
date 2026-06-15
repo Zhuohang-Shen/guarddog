@@ -10,6 +10,7 @@ rule threat_network_outbound_shady_links
         sophistication = "low"
 
         max_hits = 5
+        path_include = "*.py,*.pyx,*.pyi,*.js,*.ts,*.jsx,*.tsx,*.mjs,*.cjs,*.go,*.rb,*.gemspec"
     strings:
         // URL shorteners - complete domains
         $shortener = /(\b|^|[\s"'(])(https??:\/\/)??[a-zA-Z0-9.-]*?(bit\.ly)\b/ nocase
@@ -21,7 +22,7 @@ rule threat_network_outbound_shady_links
         $ephemeral2 = /(\b|^|[\s"'(])(https??:\/\/)??[a-zA-Z0-9.-]*?(oast\.(pro|live|site|online|fun|me)|ply\.gg|pipedream\.net|dnslog\.cn|webhook-test\.com|typedwebhook\.tools|beeceptor\.com|ngrok-free\.(app|dev))\b/ nocase
 
         // Exfiltration services - complete domains
-        $exfil = /(\b|^|[\s"'(])(https??:\/\/)??[a-zA-Z0-9.-]*?(discord\.com|transfer\.sh|filetransfer\.io|sendspace\.com|backblazeb2\.com|paste\.ee|pastebin\.com|hastebin\.com|ghostbin\.site|api\.telegram\.org|rentry\.co)\b/ nocase
+        $exfil = /(\b|^|[\s"'(])(https??:\/\/)??[a-zA-Z0-9.-]*?(discord\.com\/api\/webhooks|transfer\.sh|filetransfer\.io|sendspace\.com|backblazeb2\.com|paste\.ee|pastebin\.com|hastebin\.com|ghostbin\.site|api\.telegram\.org|rentry\.co)\b/ nocase
 
         // Intel/IP lookup services - complete domains
         $intel = /(\b|^|[\s"'(])(https??:\/\/)??[a-zA-Z0-9.-]*?(ipinfo\.io|checkip\.dyndns\.org|ip\.me|jsonip\.com|ipify\.org|ifconfig\.me)\b/ nocase
